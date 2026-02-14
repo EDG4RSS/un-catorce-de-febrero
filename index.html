@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para mi San Valentín</title>
+<style>
+:root {
+    --bg-canvas: #cfe9ff;
+    --card-color: #f4f8ff;
+    --text-main: #4a5a7a;
+}
+
+* { box-sizing: border-box; margin:0; padding:0; }
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: var(--bg-canvas);
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+}
+
+#pantalla-pregunta {
+    text-align: center;
+    background: white;
+    padding: 40px;
+    border-radius: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    z-index: 100;
+    width: 85%;
+    max-width: 350px;
+}
+.botones { margin-top: 30px; position: relative; height: 140px; }
+button {
+    padding: 15px;
+    border: none;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    width: 130px;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    transition: 0.3s;
+}
+#btn-si { background: #9ed8ff; color: #2f4b6e; top: 0; }
+#btn-no { background: #d6e9ff; color: #2f4b6e; top: 70px; }
+
+#pantalla-jardin {
+    display: none;
+    width: 95%;
+    max-width: 550px;
+    background-color: var(--card-color);
+    border-radius: 45px;
+    padding: 40px 30px;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.15);
+    position: relative;
+    z-index: 10;
+}
+.contenido-izquierdo { width: 100%; position: relative; z-index: 5; }
+#texto-maquina {
+    font-size: 1.1rem;
+    color: var(--text-main);
+    line-height: 1.6;
+    min-height: 120px;
+    margin-top: 15px;
+    font-family: 'Courier New', monospace;
+    white-space: pre-wrap;
+}
+
+#arbol-svg {
+    position: absolute;
+    right: 20px;
+    bottom: 40px;
+    width: 260px;
+    height: 260px;
+    z-index: 3;
+}
+#estrella-grupo {
+    transform-origin: center;
+    animation: girarEstrella 18s linear infinite, pulsoEstrella 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 18px #bfe4ff);
+}
+@keyframes girarEstrella {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+@keyframes pulsoEstrella {
+    0% { transform: scale(1) rotate(0deg); }
+    50% { transform: scale(1.08) rotate(180deg); }
+    100% { transform: scale(1) rotate(360deg); }
+}
+
+.seccion-contador {
+    margin-top: 20px;
+    border-top: 2px solid #c7d7ea;
+    padding-top: 15px;
+    width: 100%;
+}
+#timer { font-size: 1.1rem; color: var(--text-main); }
+#timer span { font-weight: bold; }
+
+#canvas-lluvia {
+    position: fixed;
+    top:0; left:0;
+    z-index:1;
+}
+</style>
+</head>
+<body>
+
+<div id="pantalla-pregunta">
+    <h1>¿Quieres ser mi San Valentín? 💙</h1>
+    <div class="botones">
+        <button id="btn-si">¡SÍ!</button>
+        <button id="btn-no">No</button>
+    </div>
+</div>
+
+<div id="pantalla-jardin">
+    <div class="contenido-izquierdo">
+        <div style="font-weight: bold; color: var(--text-main);">Para el amor de mi vida:</div>
+        <div id="texto-maquina"></div>
+    </div>
+
+    <!-- Estrella central -->
+    <svg id="arbol-svg" viewBox="0 0 300 300">
+        <g id="estrella-grupo">
+            <polygon points="150,20 180,110 270,110 195,165 220,255 150,200 80,255 105,165 30,110 120,110"
+                fill="#8ecbff" stroke="#bfe4ff" stroke-width="4"/>
+        </g>
+    </svg>
+
+    <div class="seccion-contador">
+        <div style="font-size:0.95rem;color:var(--text-main);">Mi amor por ti comenzó hace...</div>
+        <div id="timer">Cargando...</div>
+        <div style="font-size:0.75rem;color:#7c93b5;margin-top:5px;font-weight:bold;">9 DE SEPTIEMBRE DE 2025</div>
+    </div>
+</div>
+
+<canvas id="canvas-lluvia"></canvas>
+
+<script>
+const btnNo = document.getElementById('btn-no');
+const btnSi = document.getElementById('btn-si');
+const fechaInicio = new Date('2025-09-09T00:00:00');
+
+// Aquí van los párrafos de tu historia
+const parrafos = [
+`"El amor que sentimos no se puede medir, ni pesar, ni contener… solo se siente, profundo y eterno." — Edgar Allan Poe —`,
+
+`Érase una vez en algún lugar de un gran país, Colombia, un 16 de julio nació una pequeña niña con unos ojos tan inmensos como el universo entero, de un color café tan dulce y cálido, aquella niña de nombre Nikol Velásquez Carrascal, que, desde pequeña le tocaría vivir momentos donde su mundo perdería color, aquella niña que nació con un inmenso y cálido corazón porque asi lo decidió Diosito, un corazón tan pero tan  noble y frágil a la vez, que tuvo que aprender a repararse por si mismo pues el mundo a su alrededor decidió dejarla sola, a pesar de solo conformarse con lo que recibía de ese mundo, jamás dejo de ser esa pequeña tan noble, tan tierna, tan bonita y llena de amor y cariño para los demás, asi pues la pequeña niña fue creciendo y se volvió una pequeña princesaaa, aunque su vestido y zapatillas se veían sin color, viejos y algo rotos, nunca se rindió, pasaron los años y asi continuo su vida, a veces con pequeños momentos que al menos podían hacerla sentir un poco de felicidad, que podían teñir un poco de color su vestido, aun asi eran mas los momentos que hacían que su vestido perdiera mas color y se rasgara mucho más, ella continuo viviendo pues aun tenia la tanto amor para el mundo.`,
+
+`Un día de septiembre del año 2025 aquel chico de lentes, decidió pedirle a Diosito un deseo, que pudiera encontrar a alguien que sanara su corazón y el poder sanar el corazón de aquella persona, entonces el decidió hacer que la pequeña princesa y el chico de lentes pudieran conectar a través de las estrellas, aquel día que se conocieron platicaron por un rato, pasaron unos cuantos días y esa conexión comenzó a ser mas grande entre ellos dos, aquel chico de lentes se sintió inmensamente conmovido, pues aquella princesa le había contado que antes de conocerse ella estuvo a punto de rendirse, pues su vestido y sus zapatillas estaban tan destruidas y sin color, en ese momento aquel chico decidió que quería ayudar a reparar y volver a ver lleno de color su vestido, cada día que pasaba la conexión y la forma de hablar entre ellos se volvió mas profunda, una palabra que marco e hizo que su corazón se pintara de un azul tan intenso fue haberlo llamado “Edgarcito”, -que forma mas bonita y bella de apapachar y amar su nombre pensó-`,
+
+`Asi fue avanzando el tiempo y un 9 de septiembre diosito y las estrellas habían decidido que sus corazones se unieran por toda la eternidad, pues ese día aquel chico de lentes le escribió una carta confesando lo bonito que era convivir día a día con aquella princesita bonita, aquella con esa mirada y esa sonrisa que iluminaba cada uno de sus días, desde ese momento no podía pensar en nada mas que en ese nombre tan único y bonito, que todos pensaran que es un nombre común, pero no, pues si “el amor tuviera una forma, sin duda se vería como su nombre”`,
+
+`Asi pasaron las horas, los días y los meses desde aquel primer encuentro, aquel encuentro que tal vez ninguno de los dos pensaba tener, pero que sin duda necesitaban, asi pues, después de 5 meses compartiendo sus días, se formo un vinculo tan inmenso y profundo que no cabria ni en toda la galaxia, ciertamente no siempre los días son de color azul, pues en ocasiones los fantasmas invaden los pensamientos de aquel chico de lentes y eso genera momentos tristes para aquella princesa, pero que sin dudas desde el amor, la comprensión, el perdón, la comunicación y el respeto, han ido sanando sus heridas y ahuyentando a esos fantasmas, pues el sentir del uno para el otro es muchísimo mas que cualquier momento triste y que anhelan en un futuro muy cercano poder al fin sentir el calor físicamente el uno del otro.`,
+
+`A partir de ese día, cada pensamiento, cada sonrisa, cada instante contigo, lo fui guardando cuidadosamente en mi corazón, como si fuera una historia que escribiera lentamente, con tinta invisible que solo el amor puede revelar, con cada palabra que intercambiamos, cada mirada que me dedicabas, se convirtió en un capítulo de este cuento que no necesito leer, porque lo siento, lo vivo y lo respiro en lo más profundo de mi corazón. ... TE AMO INFINITAMENTE CON TODO MI CORAZON MI MORENITA PRECIOSA.`
+];
+
+function huida() {
+    btnNo.style.position = 'fixed';
+    btnNo.style.left = Math.random() * (window.innerWidth - 130) + 'px';
+    btnNo.style.top = Math.random() * (window.innerHeight - 50) + 'px';
+}
+btnNo.addEventListener('mouseover', huida);
+btnNo.addEventListener('touchstart', e => { e.preventDefault(); huida(); });
+
+btnSi.addEventListener('click', () => {
+    document.getElementById('pantalla-pregunta').style.display = 'none';
+    document.getElementById('pantalla-jardin').style.display = 'block';
+    iniciarEscritura();
+    initLluviaConstelaciones();
+});
+
+function iniciarEscritura() {
+    const div = document.getElementById('texto-maquina');
+    div.innerHTML = "";
+    let parrafoIndex = 0;
+
+    function escribirParrafo() {
+        if(parrafoIndex >= parrafos.length) return;
+        let texto = parrafos[parrafoIndex];
+        let i = 0;
+
+        function escribirCaracter() {
+            if(i < texto.length){
+                const char = texto.charAt(i);
+                const span = document.createElement("span");
+                span.textContent = char;
+                div.appendChild(span);
+
+                span.style.opacity = 0;
+                span.style.display = "inline-block";
+                span.style.transform = "scale(0.8)";
+                setTimeout(()=>{
+                    span.style.transition="all 0.3s ease";
+                    span.style.opacity = 1;
+                    span.style.transform = "scale(1)";
+                },10);
+
+                let delay = 40;
+                if(char==="."||char==="!"||char==="?") delay=300;
+                if(char===","||char===";") delay=150;
+
+                i++;
+                setTimeout(escribirCaracter, delay);
+            } else {
+                div.appendChild(document.createElement("br"));
+                div.appendChild(document.createElement("br"));
+                parrafoIndex++;
+                setTimeout(escribirParrafo, 600);
+            }
+        }
+        escribirCaracter();
+    }
+
+    escribirParrafo();
+    setInterval(actualizarContador, 1000);
+}
+
+function actualizarContador() {
+    const dif = new Date() - fechaInicio;
+    const d = Math.floor(dif / 864e5);
+    const h = Math.floor((dif / 36e5) % 24);
+    const m = Math.floor((dif / 6e4) % 60);
+    const s = Math.floor((dif / 1e3) % 60);
+    document.getElementById('timer').innerHTML =
+        `<span>${d}</span> días <span>${h}</span> horas <span>${m}</span> min <span>${s}</span> seg`;
+}
+
+/* ---- Lluvia de estrellas y constelaciones lentas ---- */
+function initLluviaConstelaciones(){
+    const canvas = document.getElementById('canvas-lluvia');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const pastel = ["#ffd1dc","#c1f0f6","#ffe5b4","#d6c1ff","#c1ffc1"];
+
+    const estrellas = [];
+    function crearEstrella(){
+        estrellas.push({
+            x: Math.random()*canvas.width,
+            y: -50,
+            size: Math.random()*40+20,
+            speed: Math.random()*1.5+1,
+            angle: Math.random()*360,
+            rotationSpeed: (Math.random()-0.5)*2,
+            color: pastel[Math.floor(Math.random()*pastel.length)],
+            scaleDir: Math.random()<0.5?1:-1,
+            scale: 1
+        });
+    }
+
+    const totalPuntos = 120;
+    const puntosConst = Array.from({length: totalPuntos}, () => ({
+        x: Math.random()*canvas.width,
+        y: Math.random()*canvas.height,
+        alpha: 0,
+        alphaDir: 1,
+        visible: false,
+        radius: 2+Math.random()*3,
+        destello: 0
+    }));
+
+    let indicePunto = 0;
+    let formacionInterval = 500;
+
+    function draw(){
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+
+        if(Math.random()<0.3) crearEstrella();
+        estrellas.forEach((e,i)=>{
+            e.y += e.speed;
+            e.angle += e.rotationSpeed;
+            e.scale += 0.01*e.scaleDir;
+            if(e.scale>1.2 || e.scale<0.8) e.scaleDir*=-1;
+
+            ctx.save();
+            ctx.translate(e.x,e.y);
+            ctx.rotate(e.angle*Math.PI/180);
+            ctx.scale(e.scale,e.scale);
+            ctx.strokeStyle = e.color;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            const s = e.size/2;
+            ctx.moveTo(0,-s);
+            ctx.lineTo(s*0.588,s*0.809);
+            ctx.lineTo(-s*0.951,-s*0.309);
+            ctx.lineTo(s*0.951,-s*0.309);
+            ctx.lineTo(-s*0.588,s*0.809);
+            ctx.closePath();
+            ctx.stroke();
+            ctx.restore();
+
+            if(e.y>canvas.height+50) estrellas.splice(i,1);
+        });
+
+        puntosConst.forEach(p=>{
+            if(p.visible){
+                p.alpha += 0.03*p.alphaDir;
+                if(p.alpha>=1 || p.alpha<=0.3) p.alphaDir*=-1;
+
+                if(Math.random()<0.005) p.destello = Math.random()*4+1;
+                else p.destello *= 0.9;
+
+                ctx.fillStyle = `rgba(255,255,255,${p.alpha})`;
+                ctx.beginPath();
+                ctx.arc(p.x,p.y,p.radius+p.destello,0,Math.PI*2);
+                ctx.fill();
+            }
+        });
+
+        puntosConst.forEach(p=>{
+            if(p.visible){
+                puntosConst.forEach(p2=>{
+                    if(p2.visible){
+                        const d = Math.hypot(p.x-p2.x,p.y-p2.y);
+                        if(d<150){
+                            ctx.strokeStyle = `rgba(255,255,255,0.35)`;
+                            ctx.lineWidth = 1.2;
+                            ctx.beginPath();
+                            ctx.moveTo(p.x,p.y);
+                            ctx.lineTo(p2.x,p2.y);
+                            ctx.shadowBlur=8;
+                            ctx.shadowColor="rgba(255,255,255,0.6)";
+                            ctx.stroke();
+                            ctx.shadowBlur=0;
+                        }
+                    }
+                });
+            }
+        });
+
+        requestAnimationFrame(draw);
+    }
+
+    draw();
+
+    function formarPunto(){
+        if(indicePunto < puntosConst.length){
+            puntosConst[indicePunto].visible = true;
+            indicePunto++;
+            setTimeout(formarPunto, formacionInterval);
+        }
+    }
+    formarPunto();
+
+    window.addEventListener('resize', ()=>{canvas.width = window.innerWidth; canvas.height = window.innerHeight;});
+}
+</script>
+</body>
+</html>
